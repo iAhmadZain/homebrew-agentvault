@@ -1,0 +1,72 @@
+# Homebrew Tap Setup Guide for AgentVault
+
+## Current Status
+✅ Directory structure created
+✅ Formula (agentvault.rb) written with ARM64 + Intel support
+✅ README.md with installation instructions created
+✅ Binary references point to GitHub releases
+
+## Next Steps (After Disk Space is Freed)
+
+1. **Initialize Git Repository**
+   ```bash
+   cd ~/Projects/homebrew-agentvault
+   git init
+   git add .
+   git commit -m "Initial commit: Homebrew formula for AgentVault"
+   ```
+
+2. **Add LICENSE** (currently skipped due to disk full)
+   ```bash
+   # Copy from main agentvault project or create MIT license
+   ```
+
+3. **Create GitHub Repository**
+   - Go to https://github.com/new
+   - Name: `homebrew-agentvault`
+   - Owner: `iAhmadZain`
+   - No template needed
+
+4. **Push to GitHub**
+   ```bash
+   cd ~/Projects/homebrew-agentvault
+   git remote add origin https://github.com/iAhmadZain/homebrew-agentvault.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+5. **Create Release Binaries**
+   - Build macOS binaries for both architectures:
+     - x86_64 (Intel): `agentvault-0.1.0-x86_64-apple-darwin.tar.gz`
+     - aarch64 (Apple Silicon): `agentvault-0.1.0-aarch64-apple-darwin.tar.gz`
+   - Upload to AgentVault releases: https://github.com/iAhmadZain/agentvault/releases
+   - Calculate SHA256 hashes and update Formula
+
+6. **Update Formula with Real SHA256s**
+   Edit `Formula/agentvault.rb` and replace:
+   - PLACEHOLDER_SHA256_ARM64 with actual hash
+   - PLACEHOLDER_SHA256_X86_64 with actual hash
+
+## Testing Installation
+
+Once everything is set up, test with:
+```bash
+brew tap iAhmadZain/agentvault
+brew install agentvault
+agentvault --help
+```
+
+## File Locations
+
+- Tap repo: ~/Projects/homebrew-agentvault/
+- Formula: ~/Projects/homebrew-agentvault/Formula/agentvault.rb
+- Source binaries: ~/Projects/agentvault/desktop/target/release/agentvault
+- Version: 0.1.0 (from Cargo.toml)
+
+## Notes
+
+- Formula supports both Intel (x86_64) and Apple Silicon (aarch64)
+- Homebrew standard structure follows best practices
+- Test block validates --help flag
+- Binary will be installed to /usr/local/bin/agentvault (via Homebrew)
+
